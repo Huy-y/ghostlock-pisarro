@@ -1,0 +1,21 @@
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.apk
+
+# Python
+__pycache__/
+*.pyc
+
+# Local device data and firmware must stay outside this repository
+rom/
+*.img
+*.bin
+*.dbg
+*.db
+*.auth
+*.pem
+*.key
+adb
