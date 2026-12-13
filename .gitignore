@@ -1,0 +1,27 @@
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/*.apk
+android/app/src/main/assets/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local device data and firmware must stay outside this repository
+rom/
+*.img
+*.bin
+*.dbg
+*.db
+*.auth
+*.pem
+*.key
+adb
+
+# Rust build outputs
+rust/target/
+rust/ui/web/
+rust/ui/target/
