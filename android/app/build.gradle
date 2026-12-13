@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ghostlock.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.ghostlock.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '1.2.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main.jniLibs.srcDir rootProject.file('../rust/target/jniLibs')
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+}
+
+tasks.register('buildRust', Exec) {
+    workingDir rootProject.file('../rust')
+    commandLine 'cmd', '/c', 'build-android.bat'
+}
+tasks.named('preBuild').configure { dependsOn buildRust }
